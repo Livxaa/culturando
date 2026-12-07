@@ -66,6 +66,7 @@
   padding: 0;
   margin: 0;
   list-style: none;
+  color: #000000;
 }
 
 .main-nav__link {
@@ -87,8 +88,14 @@
   background: var(--color-accent-yellow);
 }
 
+.main-nav__link:hover *,
+.main-nav__link:focus-visible *,
+.main-nav__link[aria-current="page"] * {
+  color: inherit;
+}
+
 html[data-high-contrast="true"] .main-nav__link {
-  color: #ffff00 !important;
+  color: #000000 !important;
   background: #000000 !important;
   border: 1px solid #ffff00;
 }
@@ -133,7 +140,7 @@ html[data-high-contrast="true"] .main-nav__link[aria-current="page"] {
 .brand-logo {
   width: 20.9em;
   height: auto;
-  transform: translateX(-19rem) scale(1.5);
+  transform: translateX(-8rem) scale(1.5);
   transform-origin: left center;
 }
 
@@ -187,8 +194,13 @@ html[data-high-contrast="true"] .main-nav__link[aria-current="page"] {
   background: #09002d;
   color: #ffffff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 0.35rem 0;
+  padding: 0.75rem 1rem; /* Aumentado o espaçamento vertical para dar altura */
   font-size: 0.9rem;
+  width: 100%;
+  min-height: 48px; /* Altura mínima confortável para os botões */
+  display: flex;
+  justify-content: center; /* Centraliza o conteúdo no ecrã */
+  align-items: center;
 }
 
 html[data-high-contrast="true"] .accessibility-bar {
@@ -198,17 +210,16 @@ html[data-high-contrast="true"] .accessibility-bar {
 }
 
 .accessibility-bar__inner {
-  position: fixed;
-  /* width: min(calc(100% - 2rem), var(--content-max)); */
   width: 100%;
-  top: 0;
+  max-width: var(--content-max);
   background: #09002d;
-  margin-inline: auto;
   display: flex;
   align-items: center;
+  justify-content: center; /* Centraliza os botões */
   flex-wrap: wrap;
   gap: var(--space-4);
-  justify-content: flex-end;
+  padding: 0.75rem 1rem; /* Garante altura e espaço vertical para os botões */
+  margin-inline: auto;
 }
 
 .accessibility-bar__title {
@@ -253,10 +264,24 @@ html[data-high-contrast="true"] .accessibility-bar {
   color: var(--color-primary-950);
 }
 
+.accessibility-bar__button:hover *,
+.accessibility-bar__button:focus-visible *,
+.accessibility-bar__button--active * {
+  color: inherit;
+}
+
 .accessibility-bar__button--active {
   background: var(--color-accent-yellow);
   color: var(--color-primary-950);
   border-color: var(--color-accent-yellow);
+}
+
+.accessibility-bar__button:focus-visible,
+.site-header__menu-button:focus-visible,
+.main-nav__link:focus-visible,
+.skip-link:focus-visible {
+  outline: 0.2rem solid var(--color-focus-ring);
+  outline-offset: 0.2rem;
 }
 
 /* Em alto contraste, mantenha texto e ícones legíveis durante o foco do botão. */
@@ -269,9 +294,7 @@ html[data-high-contrast="true"] .accessibility-bar__button:focus-visible {
 }
 
 html[data-high-contrast="true"] .accessibility-bar__button--active {
-  background: #00ffff !important;
-  color: #000000 !important;
-  border-color: #00ffff !important;
+  color: #000000 !important
 }
 
 html[data-high-contrast="true"] .button--primary,

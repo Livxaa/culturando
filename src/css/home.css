@@ -138,6 +138,13 @@
 
 .carousel-dot.is-active {
   background: var(--color-primary-950);
+  color: #ffffff;
+}
+
+.carousel-dot:hover,
+.carousel-dot:focus-visible {
+  background: var(--color-primary-900);
+  color: #ffffff;
 }
 
 .home-intro {

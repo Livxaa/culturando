@@ -121,12 +121,21 @@
 
 .search-filters__checkbox-card:hover {
   border-color: var(--color-primary-950);
+  color: var(--color-text-strong);
+  background: var(--color-surface-white);
 }
 
 .search-filters__checkbox-card--active {
   border-color: var(--color-primary-950);
   background: var(--color-surface-white);
   box-shadow: 0 0 0 2px var(--color-primary-950);
+}
+
+.search-filters__checkbox-card:focus-within {
+  color: var(--color-text-strong);
+  background: var(--color-surface-white);
+  outline: 0.2rem solid var(--color-focus-ring);
+  outline-offset: 0.15rem;
 }
 
 .search-filters__checkbox-card input[type='checkbox'] {

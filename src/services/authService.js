@@ -40,6 +40,7 @@ export const authService = {
     const database = getDatabase()
     const existing = database.users.find((user) => user.email === normalizedEmail)
     if (existing && (existing.password !== password || existing.role !== role)) return { ok: false, message: 'E-mail ou senha inválidos.' }
+    if (!existing && role === 'organizer') return { ok: false, message: 'E-mail ou senha inválidos.' }
     const user = existing || { id: createId(role), role, name: normalizedEmail.split('@')[0], email: normalizedEmail, password, state: '' }
     if (!existing) updateDatabase((current) => ({ ...current, users: [...current.users, user] }))
     const session = toSession(user)

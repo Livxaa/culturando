@@ -232,11 +232,15 @@
   background: transparent;
   border: none;
   font-size: 1.8rem;
-  color: #ccc;
+  color: #595959;
   cursor: pointer;
   padding: 0 0.1rem;
   min-height: auto;
   transition: transform 100ms ease, color 100ms ease;
+}
+
+html[data-high-contrast='true'] .community-reviews__star-btn {
+  color: #ffff00;
 }
 
 .community-reviews__star-btn:hover,
@@ -344,4 +348,3 @@
     flex-direction: column;
   }
 }
-

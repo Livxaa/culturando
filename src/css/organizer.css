@@ -51,6 +51,20 @@
   background: var(--color-accent-yellow);
 }
 
+.organizer-nav a:hover *,
+.organizer-nav a:focus-visible *,
+.organizer-nav a[aria-current='page'] *,
+.organizer-nav button:hover *,
+.organizer-nav button:focus-visible * {
+  color: inherit;
+}
+
+.organizer-nav a:focus-visible,
+.organizer-nav button:focus-visible {
+  color: var(--color-text-strong);
+  background: var(--color-accent-yellow);
+}
+
 .organizer-main {
   min-height: calc(100vh - 5rem);
 }
@@ -505,7 +519,6 @@
   gap: var(--space-4);
   padding: var(--space-4);
   margin-top: var(--space-6);
-  background: rgb(255 246 223 / 0.95);
   border-top: 0.15rem solid var(--color-border);
   backdrop-filter: blur(0.5rem);
 }
@@ -664,6 +677,14 @@ html[data-high-contrast='true'] .organizer-nav button:hover {
   background: #ffff00 !important;
 }
 
+html[data-high-contrast='true'] .organizer-nav a:hover *,
+html[data-high-contrast='true'] .organizer-nav a:focus-visible *,
+html[data-high-contrast='true'] .organizer-nav a[aria-current='page'] *,
+html[data-high-contrast='true'] .organizer-nav button:hover *,
+html[data-high-contrast='true'] .organizer-nav button:focus-visible * {
+  color: #000000 !important;
+}
+
 html[data-high-contrast='true'] .organizer-nav a:focus-visible,
 html[data-high-contrast='true'] .organizer-nav button:focus-visible {
   color: #000000 !important;
@@ -722,4 +743,173 @@ html[data-high-contrast='true'] .organizer-shell textarea {
   background: #000000 !important;
   color: #ffffff !important;
   border-color: #ffff00 !important;
+}
+
+/* ==========================================================================
+   Alto contraste: superfície final da área do organizador
+   Mantém a mesma experiência nas rotas com e sem OrganizerLayout.
+   ========================================================================== */
+html[data-high-contrast='true'] .organizer-login,
+html[data-high-contrast='true'] .organizer-login__card,
+html[data-high-contrast='true'] .organizer-form-page,
+html[data-high-contrast='true'] .organizer-guide,
+html[data-high-contrast='true'] .organizer-welcome,
+html[data-high-contrast='true'] .organizer-action-card,
+html[data-high-contrast='true'] .organizer-action-card--primary,
+html[data-high-contrast='true'] .organizer-guide-cta,
+html[data-high-contrast='true'] .organizer-success,
+html[data-high-contrast='true'] .guide-tabs,
+html[data-high-contrast='true'] .guide-tabs__panel,
+html[data-high-contrast='true'] .form-actions,
+html[data-high-contrast='true'] .confirm-dialog {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffff00 !important;
+  box-shadow: none !important;
+}
+
+html[data-high-contrast='true'] .organizer-header,
+html[data-high-contrast='true'] .organizer-header__inner,
+html[data-high-contrast='true'] .organizer-nav,
+html[data-high-contrast='true'] .guide-tabs__list {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-high-contrast='true'] .organizer-main h1,
+html[data-high-contrast='true'] .organizer-main h2,
+html[data-high-contrast='true'] .organizer-main h3,
+html[data-high-contrast='true'] .organizer-login__card h1,
+html[data-high-contrast='true'] .organizer-form-page h1,
+html[data-high-contrast='true'] .organizer-guide h1,
+html[data-high-contrast='true'] .guide-tabs__panel h2,
+html[data-high-contrast='true'] .form-section legend,
+html[data-high-contrast='true'] .organizer-guide-cta h2 {
+  color: #ffff00 !important;
+}
+
+html[data-high-contrast='true'] .organizer-shell p,
+html[data-high-contrast='true'] .organizer-shell li,
+html[data-high-contrast='true'] .organizer-shell label,
+html[data-high-contrast='true'] .organizer-shell span,
+html[data-high-contrast='true'] .organizer-login p,
+html[data-high-contrast='true'] .organizer-form-page p,
+html[data-high-contrast='true'] .organizer-guide p,
+html[data-high-contrast='true'] .organizer-guide li,
+html[data-high-contrast='true'] .confirm-dialog p {
+  color: #ffffff !important;
+}
+
+html[data-high-contrast='true'] .organizer-shell .eyebrow,
+html[data-high-contrast='true'] .organizer-login .eyebrow,
+html[data-high-contrast='true'] .organizer-form-page .eyebrow,
+html[data-high-contrast='true'] .organizer-guide .eyebrow,
+html[data-high-contrast='true'] .organizer-count,
+html[data-high-contrast='true'] .field-help,
+html[data-high-contrast='true'] .field-error {
+  color: #ffff00 !important;
+}
+
+html[data-high-contrast='true'] .organizer-nav a,
+html[data-high-contrast='true'] .organizer-nav button {
+  background: #000000 !important;
+  color: #ffff00 !important;
+  border: 0.15rem solid #ffff00 !important;
+}
+
+html[data-high-contrast='true'] .organizer-nav a:hover,
+html[data-high-contrast='true'] .organizer-nav a:focus-visible,
+html[data-high-contrast='true'] .organizer-nav a[aria-current='page'],
+html[data-high-contrast='true'] .organizer-nav button:hover,
+html[data-high-contrast='true'] .organizer-nav button:focus-visible,
+html[data-high-contrast='true'] .guide-tabs__list button:hover,
+html[data-high-contrast='true'] .guide-tabs__list button:focus-visible,
+html[data-high-contrast='true'] .guide-tabs__list button[aria-selected='true'] {
+  background: #ffff00 !important;
+  color: #000000 !important;
+  border-color: #ffff00 !important;
+}
+
+html[data-high-contrast='true'] .organizer-nav a:hover *,
+html[data-high-contrast='true'] .organizer-nav a:focus-visible *,
+html[data-high-contrast='true'] .organizer-nav a[aria-current='page'] *,
+html[data-high-contrast='true'] .organizer-nav button:hover *,
+html[data-high-contrast='true'] .organizer-nav button:focus-visible *,
+html[data-high-contrast='true'] .guide-tabs__list button:hover *,
+html[data-high-contrast='true'] .guide-tabs__list button:focus-visible *,
+html[data-high-contrast='true'] .guide-tabs__list button[aria-selected='true'] * {
+  color: #000000 !important;
+}
+
+html[data-high-contrast='true'] .organizer-shell .button,
+html[data-high-contrast='true'] .organizer-login .button,
+html[data-high-contrast='true'] .organizer-form-page .button,
+html[data-high-contrast='true'] .organizer-guide .button {
+  background: #ffff00 !important;
+  color: #000000 !important;
+  border: 0.15rem solid #000000 !important;
+}
+
+html[data-high-contrast='true'] .organizer-shell .button:hover,
+html[data-high-contrast='true'] .organizer-shell .button:focus-visible,
+html[data-high-contrast='true'] .organizer-login .button:hover,
+html[data-high-contrast='true'] .organizer-login .button:focus-visible,
+html[data-high-contrast='true'] .organizer-form-page .button:hover,
+html[data-high-contrast='true'] .organizer-form-page .button:focus-visible,
+html[data-high-contrast='true'] .organizer-guide .button:hover,
+html[data-high-contrast='true'] .organizer-guide .button:focus-visible {
+  background: #00ffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+html[data-high-contrast='true'] .organizer-shell .button *,
+html[data-high-contrast='true'] .organizer-login .button *,
+html[data-high-contrast='true'] .organizer-form-page .button *,
+html[data-high-contrast='true'] .organizer-guide .button * {
+  color: #000000 !important;
+}
+
+html[data-high-contrast='true'] .organizer-shell input,
+html[data-high-contrast='true'] .organizer-shell select,
+html[data-high-contrast='true'] .organizer-shell textarea,
+html[data-high-contrast='true'] .organizer-login input,
+html[data-high-contrast='true'] .organizer-form-page input,
+html[data-high-contrast='true'] .organizer-form-page select,
+html[data-high-contrast='true'] .organizer-form-page textarea {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 0.15rem solid #ffff00 !important;
+}
+
+html[data-high-contrast='true'] .organizer-shell input::placeholder,
+html[data-high-contrast='true'] .organizer-shell textarea::placeholder,
+html[data-high-contrast='true'] .organizer-login input::placeholder,
+html[data-high-contrast='true'] .organizer-form-page input::placeholder,
+html[data-high-contrast='true'] .organizer-form-page textarea::placeholder {
+  color: #ffff00 !important;
+  opacity: 1 !important;
+}
+
+html[data-high-contrast='true'] .organizer-action-card__icon,
+html[data-high-contrast='true'] .organizer-welcome__mark {
+  background: #ffff00 !important;
+  color: #000000 !important;
+}
+
+html[data-high-contrast='true'] .managed-event-card__content h3,
+html[data-high-contrast='true'] .managed-event-card__content .eyebrow {
+  color: #ffff00 !important;
+}
+
+html[data-high-contrast='true'] .managed-event-card__content span {
+  color: #ffffff !important;
+}
+
+html[data-high-contrast='true'] .modal-backdrop {
+  background: #000000 !important;
+}
+
+html[data-high-contrast='true'] .confirm-dialog strong {
+  color: #ffff00 !important;
 }

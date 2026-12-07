@@ -179,6 +179,14 @@
 
 .payment-option:hover {
   background: rgb(255 255 255 / 0.14);
+  color: var(--color-text-on-dark);
+}
+
+.payment-option:focus-within {
+  color: var(--color-text-on-dark);
+  border-color: var(--color-focus-ring);
+  outline: 0.2rem solid var(--color-focus-ring);
+  outline-offset: 0.15rem;
 }
 
 .payment-option.is-selected {

@@ -27,7 +27,8 @@ export default function OrganizerLayout() {
       <header className="organizer-header">
         <AccessibilityBar />
         <div className="container organizer-header__inner">
-          <Link to={ROUTES.ORGANIZER_DASHBOARD} aria-label="Ir para o painel do organizador">
+          {/* Adicionada a classe site-header__brand no Link */}
+          <Link to={ROUTES.ORGANIZER_DASHBOARD} className="site-header__brand" aria-label="Ir para o painel do organizador">
             <BrandLogo />
           </Link>
           <nav aria-label="Navegação da área do organizador">
@@ -58,4 +59,3 @@ export default function OrganizerLayout() {
     </div>
   )
 }
-

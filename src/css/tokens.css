@@ -4,18 +4,20 @@
   --color-primary-950: #14005d;
   --color-primary-900: #190282;
   --color-primary-800: #2400a8;
+  --color-primary-700: #1e3a8a;
+  --color-primary-600: #1d4ed8;
   --color-accent-yellow: #f7b500;
   --color-accent-yellow-bright: #fcb40c;
-  --color-accent-orange-500: #f9653b;
-  --color-accent-orange-600: #ff5e33;
+  --color-accent-orange-500: #c2410c;
+  --color-accent-orange-600: #c2410c;
   --color-surface-cream: #fff6df;
   --color-surface-white: #ffffff;
   --color-surface-soft: #f7f1e6;
   --color-text-strong: #171322;
   --color-text-muted: #625e6c;
-  --color-text-on-dark: #ffffff;
+  --color-text-on-dark: #fcb40c;
   --color-border: #c8bfab;
-  --color-focus-ring: #00a3ff;
+  --color-focus-ring: #005fcc;
   --color-success: #126b45;
   --color-danger: #9c2430;
   --color-info: #064f80;
@@ -68,5 +70,4 @@ html[data-high-contrast='true'] {
   --color-danger: #ff3366;
   --color-info: #00ffff;
 }
-
 

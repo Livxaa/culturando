@@ -180,17 +180,24 @@
 }
 
 .button--primary {
-  color: var(--color-accent-yellow);
+  color: #ffffff;
   background: var(--color-accent-orange-600);
 }
 
 .button--primary:hover {
   background: var(--color-primary-900);
+  color: #ffffff;
 }
 
 .button--secondary {
   color: var(--color-primary-950);
   background: var(--color-accent-yellow);
+}
+
+.button--secondary:hover,
+.button--secondary:focus-visible {
+  color: #000000;
+  background: #d18f00;
 }
 
 .button--ghost {

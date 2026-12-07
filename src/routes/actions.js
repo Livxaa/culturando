@@ -8,14 +8,15 @@ const currentSession = () => authService.getSession()
 
 export async function loginAction({ request }) {
   const formData = await request.formData()
-  const values = valuesOf(formData, ['email', 'password'])
+  const values = valuesOf(formData, ['email', 'password', 'role'])
   const fieldErrors = {}
+  if (!['buyer', 'organizer'].includes(values.role)) fieldErrors.role = 'Selecione um tipo de acesso válido.'
   if (!values.email) fieldErrors.email = 'Informe seu e-mail.'
   if (!values.password) fieldErrors.password = 'Informe sua senha.'
   if (Object.keys(fieldErrors).length) return { ok: false, fieldErrors, values }
-  const result = await authService.authenticate({ ...values, role: 'buyer' })
+  const result = await authService.authenticate(values)
   if (!result.ok) return { ok: false, fieldErrors: { email: result.message }, values }
-  return { ok: true, message: 'Login realizado com sucesso.', values: { email: values.email, password: '' }, session: result.session }
+  return { ok: true, message: 'Login realizado com sucesso.', values: { email: values.email, password: '', role: values.role }, session: result.session }
 }
 
 export async function registerAction({ request }) {
