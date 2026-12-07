@@ -103,7 +103,7 @@ export async function createEvent(data) {
       data.accessibilityGroups || [],
       Array.isArray(data.assistiveResources)
         ? data.assistiveResources
-        : (data.assistiveResources || '').split('\n').filter(Boolean),
+        : (data.assistiveResources || '').split(/\r?\n/).map((resource) => resource.trim()).filter(Boolean),
       data.onsiteSupport || '',
     ]
   )
@@ -126,7 +126,7 @@ export async function updateEventBySlugOrId(slugOrId, organizerId, changes) {
   const resources = Array.isArray(changes.assistiveResources)
     ? changes.assistiveResources
     : typeof changes.assistiveResources === 'string'
-    ? changes.assistiveResources.split('\n').filter(Boolean)
+    ? changes.assistiveResources.split(/\r?\n/).map((resource) => resource.trim()).filter(Boolean)
     : existing.assistiveResources
   const support = changes.onsiteSupport ?? existing.onsiteSupport
 

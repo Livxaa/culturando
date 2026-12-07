@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ROUTES } from '../../data/routes.js'
 import EventMeta from './EventMeta.jsx'
+import AccessibilityTags from './AccessibilityTags.jsx'
 import { useAccessibility } from '../../context/AccessibilityContext.jsx'
 
 export default function EventCard({ event }) {
@@ -21,6 +22,7 @@ export default function EventCard({ event }) {
         <div className="event-card__body">
           <h2>{event.title}</h2>
           <EventMeta event={event} compact />
+          <AccessibilityTags groups={event.accessibility?.groups} />
           <span className="event-card__cta">Ver detalhes</span>
         </div>
       </Link>

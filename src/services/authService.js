@@ -24,11 +24,14 @@ export const authService = {
     return writeStoredSession(null)
   },
 
-  register({ name, email, password, state }) {
+  register({ name, email, password, state, role = 'buyer' }) {
+    if (!['buyer', 'organizer'].includes(role)) {
+      return { ok: false, code: 'INVALID_ROLE', message: 'Selecione um tipo de acesso válido.' }
+    }
     const normalizedEmail = normalizeEmail(email)
     const existing = getDatabase().users.find((user) => user.email === normalizedEmail)
     if (existing) return { ok: false, code: 'EMAIL_IN_USE', message: 'Este e-mail já está cadastrado.' }
-    const user = { id: createId('user'), role: 'buyer', name: name.trim(), email: normalizedEmail, password, state }
+    const user = { id: createId('user'), role, name: name.trim(), email: normalizedEmail, password, state }
     updateDatabase((database) => ({ ...database, users: [...database.users, user] }))
     const session = toSession(user)
     this.setSession(session)

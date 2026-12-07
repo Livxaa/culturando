@@ -38,10 +38,10 @@ export async function findEventBySlug(slug) {
   return toEvent(result.rows[0])
 }
 
-export async function createEvent({ organizerId, title, category, date, location, price, description, coverImage, imageAlt, accessibilityGroups, assistiveResources, onsiteSupport, slug }) {
+export async function createEvent({ organizerId, title, category, date, location, price, description, imageUrl, coverImage, imageAlt, accessibilityGroups, assistiveResources, onsiteSupport, slug }) {
   const groups = Array.isArray(accessibilityGroups) ? accessibilityGroups : []
-  const resources = Array.isArray(assistiveResources) ? assistiveResources : String(assistiveResources || '').split('\\n').map((item) => item.trim()).filter(Boolean)
-  const result = await query('INSERT INTO events (slug, organizer_id, title, category, starts_at, location, ticket_price, description, image_alt, cover_image, accessibility_groups, assistive_resources, onsite_support) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING *', [slug, organizerId, title, category || 'Evento cultural', date, location, Number(price), description, imageAlt || `Foto principal enviada para o evento ${title}.`, coverImage || null, groups, resources, onsiteSupport])
+  const resources = Array.isArray(assistiveResources) ? assistiveResources : String(assistiveResources || '').split(/\r?\n/).map((item) => item.trim()).filter(Boolean)
+  const result = await query('INSERT INTO events (slug, organizer_id, title, category, starts_at, location, ticket_price, description, image_url, image_alt, cover_image, accessibility_groups, assistive_resources, onsite_support) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING *', [slug, organizerId, title, category || 'Evento cultural', date, location, Number(price), description, imageUrl || null, imageAlt || `Foto principal enviada para o evento ${title}.`, coverImage || null, groups, resources, onsiteSupport])
   return toEvent(result.rows[0])
 }
 

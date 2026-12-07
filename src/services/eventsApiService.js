@@ -1,4 +1,32 @@
 import { httpClient } from './httpClient.js'
+import { fallbackEventImage } from '../data/events.js'
+
+const normalizeEvent = (event) => {
+  if (!event) return event
+  const image = event.image || event.imageUrl || event.coverImage?.dataUrl || fallbackEventImage
+  const accessibility = event.accessibility || {}
+  const groups = accessibility.groups ?? event.accessibilityGroups ?? []
+  const rawResources = accessibility.resources ?? event.assistiveResources ?? []
+  const resources = Array.isArray(rawResources)
+    ? rawResources
+    : typeof rawResources === 'string'
+      ? rawResources.split(/\r?\n/).map((resource) => resource.trim()).filter(Boolean)
+      : []
+
+  return {
+    ...event,
+    image,
+    fallbackImage: event.fallbackImage || fallbackEventImage,
+    accessibility: {
+      ...accessibility,
+      groups: Array.isArray(groups) ? groups : [],
+      resources,
+      onsiteSupport: accessibility.onsiteSupport ?? event.onsiteSupport ?? '',
+    },
+  }
+}
+
+const normalizeEvents = (events) => events.map(normalizeEvent)
 
 export const eventsService = {
   async list(options = {}) {
@@ -9,7 +37,7 @@ export const eventsService = {
 
     const qs = query.toString()
     const endpoint = `/events${qs ? `?${qs}` : ''}`
-    return httpClient.get(endpoint)
+    return normalizeEvents(await httpClient.get(endpoint))
   },
 
   async listFeatured() {
@@ -18,18 +46,18 @@ export const eventsService = {
 
   async getById(eventId) {
     try {
-      return await httpClient.get(`/events/${eventId}`)
+      return normalizeEvent(await httpClient.get(`/events/${eventId}`))
     } catch (_error) {
       return null
     }
   },
 
   async create(data) {
-    return httpClient.post('/events', data)
+    return normalizeEvent(await httpClient.post('/events', data))
   },
 
   async update(eventId, changes) {
-    return httpClient.patch(`/events/${eventId}`, changes)
+    return normalizeEvent(await httpClient.patch(`/events/${eventId}`, changes))
   },
 
   async remove(eventId) {

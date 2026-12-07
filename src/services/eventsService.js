@@ -33,7 +33,8 @@ export const eventsService = {
       date: data.date,
       location: data.location,
       description: data.description,
-      image: fallbackEventImage,
+      image: data.imageUrl || fallbackEventImage,
+      imageUrl: data.imageUrl || null,
       fallbackImage: fallbackEventImage,
       imageAlt: data.imageAlt || `Foto principal enviada para o evento ${data.title}.`,
       coverImage: data.coverImage,
@@ -42,7 +43,7 @@ export const eventsService = {
       soldOut: false,
       accessibility: {
         groups: data.accessibilityGroups,
-        resources: data.assistiveResources.split('\n').map((item) => item.trim()).filter(Boolean),
+        resources: data.assistiveResources.split(/\r?\n/).map((item) => item.trim()).filter(Boolean),
         onsiteSupport: data.onsiteSupport,
       },
       createdAt: new Date().toISOString(),

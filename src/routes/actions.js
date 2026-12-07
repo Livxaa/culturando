@@ -6,6 +6,21 @@ const asText = (formData, key) => String(formData.get(key) ?? '').trim()
 const valuesOf = (formData, keys) => Object.fromEntries(keys.map((key) => [key, asText(formData, key)]))
 const currentSession = () => authService.getSession()
 
+function readImageAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (typeof reader.result !== 'string') {
+        reject(new Error('Não foi possível ler a imagem selecionada.'))
+        return
+      }
+      resolve(reader.result)
+    }
+    reader.onerror = () => reject(new Error('Não foi possível ler a imagem selecionada.'))
+    reader.readAsDataURL(file)
+  })
+}
+
 export async function loginAction({ request }) {
   const formData = await request.formData()
   const values = valuesOf(formData, ['email', 'password', 'role'])
@@ -21,8 +36,9 @@ export async function loginAction({ request }) {
 
 export async function registerAction({ request }) {
   const formData = await request.formData()
-  const values = valuesOf(formData, ['name', 'email', 'password', 'state'])
+  const values = valuesOf(formData, ['name', 'email', 'password', 'state', 'role'])
   const fieldErrors = {}
+  if (!['buyer', 'organizer'].includes(values.role)) fieldErrors.role = 'Selecione um tipo de acesso válido.'
   if (!values.name) fieldErrors.name = 'Informe seu nome completo.'
   if (!values.email || !values.email.includes('@')) fieldErrors.email = 'Informe um e-mail válido.'
   if (values.password.length < 6) fieldErrors.password = 'A senha deve ter pelo menos 6 caracteres.'
@@ -30,7 +46,10 @@ export async function registerAction({ request }) {
   if (Object.keys(fieldErrors).length) return { ok: false, fieldErrors, values }
   const result = await authService.register(values)
   if (!result.ok) return { ok: false, fieldErrors: { email: result.message }, values }
-  return { ok: true, message: 'Cadastro realizado com sucesso. Você já pode explorar seus ingressos.', values: { ...values, password: '' }, session: result.session }
+  const message = values.role === 'organizer'
+    ? 'Cadastro realizado com sucesso. Redirecionando para o painel do organizador.'
+    : 'Cadastro realizado com sucesso. Você já pode explorar seus ingressos.'
+  return { ok: true, message, values: { ...values, password: '' }, session: result.session }
 }
 
 export async function organizerLoginAction({ request }) {
@@ -67,11 +86,23 @@ export async function createEventAction({ request }) {
   else if (file.size > MAX_IMAGE_SIZE) fieldErrors.coverImage = 'A imagem deve ter no máximo 8 MB.'
   if (Object.keys(fieldErrors).length) return { ok: false, fieldErrors, values: { ...values, accessibilityGroups: groups.join(', ') } }
 
+  let imageUrl
+  try {
+    imageUrl = await readImageAsDataUrl(file)
+  } catch (error) {
+    return {
+      ok: false,
+      fieldErrors: { coverImage: error.message },
+      values: { ...values, accessibilityGroups: groups.join(', ') },
+    }
+  }
+
   const event = await eventsService.create({
     ...values,
     date: `${values.date}T${values.time}:00-03:00`,
     accessibilityGroups: groups,
     organizerId: session.userId,
+    imageUrl,
     coverImage: { name: file.name, type: file.type, size: file.size, lastModified: file.lastModified },
   })
   return { ok: true, message: 'Evento publicado com sucesso!', event }
@@ -113,7 +144,7 @@ export async function updateEventAction({ request, params }) {
   if (Object.keys(fieldErrors).length) return { ok: false, fieldErrors, values: { ...values, accessibilityGroups: groups } }
   const event = await eventsService.getById(params.eventId)
   if (!event || event.organizerId !== session.userId) return { ok: false, message: 'Evento não encontrado ou sem permissão.' }
-  const updated = await eventsService.update(params.eventId, { ...values, date: `${values.date}T${values.time}:00-03:00`, accessibilityGroups: groups, assistiveResources: values.assistiveResources.split('\\n').map((item) => item.trim()).filter(Boolean), onsiteSupport: values.onsiteSupport })
+  const updated = await eventsService.update(params.eventId, { ...values, date: `${values.date}T${values.time}:00-03:00`, accessibilityGroups: groups, assistiveResources: values.assistiveResources.split(/\r?\n/).map((item) => item.trim()).filter(Boolean), onsiteSupport: values.onsiteSupport })
   return updated ? { ok: true, message: 'Evento atualizado com sucesso.', event: updated } : { ok: false, message: 'Não foi possível atualizar o evento.' }
 }
 

@@ -33,9 +33,10 @@ apiRouter.post('/auth/login', async (request, response, next) => {
 
 apiRouter.post('/auth/register', async (request, response, next) => {
   try {
-    const { name, email, password, state } = request.body
+    const { name, email, password, state, role = 'buyer' } = request.body
+    if (!['buyer', 'organizer'].includes(role)) return response.status(400).json({ message: 'Tipo de acesso inválido.' })
     if (await findUserByEmail(email || '')) return response.status(409).json({ message: 'Este e-mail já está cadastrado.' })
-    const user = await createUser({ role: 'buyer', name, email, passwordHash: hashPassword(password), state })
+    const user = await createUser({ role, name, email, passwordHash: hashPassword(password), state })
     response.status(201).json({ user, session: sessionFromUser(user) })
   } catch (error) { next(error) }
 })

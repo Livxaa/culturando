@@ -1,7 +1,7 @@
 import { ValidationError } from '../errors/DomainErrors.js'
 
 export function validateRegister(body) {
-  const { name, email, password, state } = body || {}
+  const { name, email, password, state, role = 'buyer' } = body || {}
   const fields = {}
 
   if (!name || typeof name !== 'string' || !name.trim()) {
@@ -15,6 +15,9 @@ export function validateRegister(body) {
   }
   if (!state || typeof state !== 'string') {
     fields.state = 'Selecione seu estado.'
+  }
+  if (!['buyer', 'organizer'].includes(role)) {
+    fields.role = 'Selecione um tipo de acesso válido.'
   }
 
   if (Object.keys(fields).length > 0) {

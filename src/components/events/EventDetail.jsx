@@ -3,6 +3,7 @@ import { ROUTES } from '../../data/routes.js'
 import EventMeta from './EventMeta.jsx'
 import { formatCurrency } from '../../utils/formatters.js'
 import { useAccessibility } from '../../context/AccessibilityContext.jsx'
+import AccessibilityTags from './AccessibilityTags.jsx'
 
 export default function EventDetail({ event }) {
   const { speak, isSpeaking, stopSpeaking } = useAccessibility()
@@ -50,11 +51,13 @@ export default function EventDetail({ event }) {
         </div>
 
         <h1 tabIndex="-1">{event.title}</h1>
+        <AccessibilityTags groups={event.accessibility?.groups} />
         <EventMeta event={event} />
         <p>{event.description}</p>
 
         <div className="event-detail__accessibility">
-          <h2>Recursos de acessibilidade</h2>
+          <h2>Acessibilidade e suporte</h2>
+          <h3>Recursos assistivos disponíveis</h3>
           {resources.length > 0 ? (
             <ul>
               {resources.map((resource) => (
@@ -62,8 +65,9 @@ export default function EventDetail({ event }) {
               ))}
             </ul>
           ) : (
-            <p>Informações de acessibilidade disponíveis na entrada do evento.</p>
+            <p>Consulte a organização para obter informações sobre os recursos assistivos.</p>
           )}
+          <h3>Instruções de suporte no local</h3>
           <p>{onsiteSupport}</p>
         </div>
 
